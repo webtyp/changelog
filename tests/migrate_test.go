@@ -12,7 +12,7 @@ import (
 
 // migrationModels are this repo's tables in foreign-key order: the order Migrate creates them in.
 func migrationModels() []model.Model {
-	return []model.Model{&changelog.Change{}}
+	return []model.Model{&changelog.Change{}, &changelog.Mark{}}
 }
 
 // Migrate creates this repo's tables in foreign-key order. Adding columns or stopping on an error is ddl.Sync's

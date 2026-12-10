@@ -10,5 +10,6 @@ func Migrate(conn ddl.Execer, compiler ddl.Compiler) error {
 	// gained, so a new field reaches a database that already exists. Flow: https://github.com/webtyp/ddl/blob/main/docs/diagrams/SYNC_FLOW.md
 	return ddl.New(conn, compiler).Sync(
 		&changelog.Change{},
+		&changelog.Mark{},
 	)
 }

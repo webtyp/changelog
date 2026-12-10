@@ -34,3 +34,7 @@ One process writes a given database through a `Log`. Versions are allocated in m
 The `change_log` table must be created using the provided `migrate` package. If `ddl` cannot express a non-unique index, skip the index and say so in the README. Currently, index creation is skipped as it is not supported by `ddl`.
 
 A database proves `changelog` by running `changelog/conformance.Run` in its own tests; `storage/mem` runs it here.
+
+## Trim
+
+`log.Trim(today, days)` forgets deletions recorded more than `days` days ago while keeping upserts, and stores the highest forgotten version in `Floor()`. Any reader whose cursor is below `Floor()` copies its tables again; call `Trim` once a day.

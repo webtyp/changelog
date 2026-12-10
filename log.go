@@ -35,6 +35,7 @@ type Log struct {
 	conn    TxConn
 	tracked []trackedModel
 	head    atomic.Int64
+	floor   atomic.Int64 // the highest version whose deletion was forgotten (Trim)
 	mu      sync.Mutex // serialises all tracked writes of this process
 
 	notifyMu sync.Mutex
@@ -137,6 +138,14 @@ func New(conn TxConn, tracked ...NewModel) (*Log, error) {
 		}
 		l.head.Store(c.Version)
 	} // else empty -> head 0
+
+	marks, err := readMarks(conn, conn.Query, storage.Eq(Mark_.Day, floorDay))
+	if err != nil {
+		return nil, logError(fmt.Sprintf(string(errChangeLogMissing), err))
+	}
+	if len(marks) > 0 {
+		l.floor.Store(marks[0].Head)
+	}
 
 	return l, nil
 }

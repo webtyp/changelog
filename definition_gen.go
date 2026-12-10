@@ -4,14 +4,13 @@ package changelog
 
 import (
 	"webtyp.com/model"
-	"webtyp.com/orm"
 )
 
 type Change struct {
-	Version   int64
+	Version int64
 	TableName string
-	RowId     string
-	Op        string
+	RowId string
+	Op string
 }
 
 func (m *Change) ModelName() string { return "change_log" }
@@ -30,26 +29,18 @@ func (m *Change) EncodeFields(w model.FieldWriter) {
 }
 
 func (m *Change) DecodeFields(r model.FieldReader) {
-	if v, ok := r.Int("version"); ok {
-		m.Version = v
-	}
-	if v, ok := r.String("table_name"); ok {
-		m.TableName = v
-	}
-	if v, ok := r.String("row_id"); ok {
-		m.RowId = v
-	}
-	if v, ok := r.String("op"); ok {
-		m.Op = v
-	}
+	if v, ok := r.Int("version"); ok { m.Version = v }
+	if v, ok := r.String("table_name"); ok { m.TableName = v }
+	if v, ok := r.String("row_id"); ok { m.RowId = v }
+	if v, ok := r.String("op"); ok { m.Op = v }
 }
 
 type ChangeList []*Change
 
-func (s *ChangeList) Len() int                         { return len(*s) }
-func (s *ChangeList) At(i int) model.Fielder           { return (*s)[i] }
-func (s *ChangeList) Append() model.Fielder            { v := &Change{}; *s = append(*s, v); return v }
-func (s *ChangeList) IsNil() bool                      { return s == nil }
+func (s *ChangeList) Len() int             { return len(*s) }
+func (s *ChangeList) At(i int) model.Fielder { return (*s)[i] }
+func (s *ChangeList) Append() model.Fielder  { v := &Change{}; *s = append(*s, v); return v }
+func (s *ChangeList) IsNil() bool          { return s == nil }
 func (s *ChangeList) EncodeFields(_ model.FieldWriter) {}
 func (s *ChangeList) DecodeFields(_ model.FieldReader) {}
 
@@ -57,31 +48,65 @@ func (m *Change) Validate(action byte) error {
 	return model.ValidateFields(action, m)
 }
 
+func (*Change) Allow() model.Action     { return ChangeModel.Allow }
+func (*ChangeList) Allow() model.Action { return ChangeModel.Allow }
+
 var Change_ = struct {
-	Version   string
+	Version string
 	TableName string
-	RowId     string
-	Op        string
+	RowId string
+	Op string
 }{
-	Version:   "version",
+	Version: "version",
 	TableName: "table_name",
-	RowId:     "row_id",
-	Op:        "op",
+	RowId: "row_id",
+	Op: "op",
 }
 
-func ReadOneChange(qb *orm.QB, model *Change) (*Change, error) {
-	err := qb.ReadOne()
-	if err != nil {
-		return nil, err
-	}
-	return model, nil
+type Mark struct {
+	Day int64
+	Head int64
 }
 
-func ReadAllChange(qb *orm.QB) (ChangeList, error) {
-	var results ChangeList
-	err := qb.ReadAll(
-		func() model.Model { return &Change{} },
-		func(m model.Model) { results = append(results, m.(*Change)) },
-	)
-	return results, err
+func (m *Mark) ModelName() string { return "change_log_mark" }
+
+func (m *Mark) Schema() []model.Field { return MarkModel.Fields }
+
+func (m *Mark) Pointers() []any { return []any{&m.Day, &m.Head} }
+
+func (m *Mark) IsNil() bool { return m == nil }
+
+func (m *Mark) EncodeFields(w model.FieldWriter) {
+	w.Int("day", m.Day)
+	w.Int("head", m.Head)
 }
+
+func (m *Mark) DecodeFields(r model.FieldReader) {
+	if v, ok := r.Int("day"); ok { m.Day = v }
+	if v, ok := r.Int("head"); ok { m.Head = v }
+}
+
+type MarkList []*Mark
+
+func (s *MarkList) Len() int             { return len(*s) }
+func (s *MarkList) At(i int) model.Fielder { return (*s)[i] }
+func (s *MarkList) Append() model.Fielder  { v := &Mark{}; *s = append(*s, v); return v }
+func (s *MarkList) IsNil() bool          { return s == nil }
+func (s *MarkList) EncodeFields(_ model.FieldWriter) {}
+func (s *MarkList) DecodeFields(_ model.FieldReader) {}
+
+func (m *Mark) Validate(action byte) error {
+	return model.ValidateFields(action, m)
+}
+
+func (*Mark) Allow() model.Action     { return MarkModel.Allow }
+func (*MarkList) Allow() model.Action { return MarkModel.Allow }
+
+var Mark_ = struct {
+	Day string
+	Head string
+}{
+	Day: "day",
+	Head: "head",
+}
+
