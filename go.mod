@@ -6,13 +6,13 @@ require (
 	webtyp.com/ddl v0.0.66
 	webtyp.com/fmt v1.0.4
 	webtyp.com/model v0.2.35
-	webtyp.com/orm v0.12.75
+	webtyp.com/orm v0.12.76
 	webtyp.com/storage v0.2.14
 )
 
 require (
 	webtyp.com/calendar v0.1.1 // indirect
-	webtyp.com/crud v0.0.52 // indirect
+	webtyp.com/crud v0.0.53 // indirect
 	webtyp.com/definitioncheck v0.0.17 // indirect
 	webtyp.com/escape v0.1.0 // indirect
 	webtyp.com/events v0.1.22 // indirect
