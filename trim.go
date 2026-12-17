@@ -71,7 +71,7 @@ func (l *Log) Trim(today, days int64) error {
 
 // readMarks reads the marks matching conds, newest day first, through query (the connection or a transaction).
 func readMarks(c storage.Compiler, query func(string, ...any) (storage.Rows, error), conds ...storage.Condition) ([]Mark, error) {
-	plan, err := c.Compile(storage.Query{Action: storage.ActionReadAll, Table: MarkModel.Name, Conditions: conds,
+	plan, err := c.Compile(storage.Query{Action: storage.ActionReadAll, Table: MarkModel.Name, Columns: storage.Columns(MarkModel.Fields), Conditions: conds,
 		OrderBy: []storage.Order{storage.Desc(Mark_.Day)}}, &Mark{})
 	if err != nil {
 		return nil, err

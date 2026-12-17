@@ -27,6 +27,7 @@ type trackedModel struct {
 	name     string
 	newModel NewModel
 	schema   []model.Field
+	columns  []string
 	pkIndex  int
 	pkName   string
 }
@@ -110,6 +111,7 @@ func New(conn TxConn, tracked ...NewModel) (*Log, error) {
 			name:     name,
 			newModel: fn,
 			schema:   schema,
+			columns:  storage.Columns(schema),
 			pkIndex:  pkIdx,
 			pkName:   pkName,
 		})
@@ -119,6 +121,7 @@ func New(conn TxConn, tracked ...NewModel) (*Log, error) {
 	plan, err := conn.Compile(storage.Query{
 		Action:  storage.ActionReadAll,
 		Table:   ChangeModel.Name,
+		Columns: storage.Columns(ChangeModel.Fields),
 		OrderBy: []storage.Order{storage.Desc(Change_.Version)},
 		Limit:   1,
 	}, &Change{})
@@ -156,8 +159,9 @@ func (l *Log) Since(cursor int64, limit int) ([]Change, error) {
 	}
 
 	plan, err := l.conn.Compile(storage.Query{
-		Action: storage.ActionReadAll,
-		Table:  ChangeModel.Name,
+		Action:  storage.ActionReadAll,
+		Table:   ChangeModel.Name,
+		Columns: storage.Columns(ChangeModel.Fields),
 		Conditions: []storage.Condition{
 			storage.Gt(Change_.Version, cursor),
 			storage.Lte(Change_.Version, l.Head()),
@@ -296,6 +300,7 @@ func doTrackedWrite(tx storage.TxBoundExecutor, compiler storage.Compiler, pw *p
 		plan, err := compiler.Compile(storage.Query{
 			Action:     storage.ActionReadAll,
 			Table:      pw.query.Table,
+			Columns:    tm.columns,
 			Conditions: pw.query.Conditions,
 		}, fresh)
 		if err != nil {
