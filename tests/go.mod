@@ -3,12 +3,12 @@ module webtyp.com/changelog/tests
 go 1.26.8
 
 require (
-	webtyp.com/changelog v0.2.74
-	webtyp.com/ddl v0.0.67
+	webtyp.com/changelog v0.2.75
+	webtyp.com/ddl v0.0.68
 	webtyp.com/model v0.2.36
 	webtyp.com/orm v0.12.77
 	webtyp.com/sqlite v0.3.52
-	webtyp.com/storage v0.2.15
+	webtyp.com/storage v0.2.16
 )
 
 require (
@@ -23,7 +23,7 @@ require (
 	modernc.org/memory v1.11.0 // indirect
 	modernc.org/sqlite v1.54.0 // indirect
 	webtyp.com/calendar v0.1.1 // indirect
-	webtyp.com/crud v0.0.54 // indirect
+	webtyp.com/crud v0.0.55 // indirect
 	webtyp.com/definitioncheck v0.0.18 // indirect
 	webtyp.com/escape v0.1.0 // indirect
 	webtyp.com/events v0.1.23 // indirect
