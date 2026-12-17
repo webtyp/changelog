@@ -3,10 +3,10 @@ module webtyp.com/changelog/tests
 go 1.26.8
 
 require (
-	webtyp.com/changelog v0.2.75
+	webtyp.com/changelog v0.2.76
 	webtyp.com/ddl v0.0.68
 	webtyp.com/model v0.2.36
-	webtyp.com/orm v0.12.77
+	webtyp.com/orm v0.12.78
 	webtyp.com/sqlite v0.3.52
 	webtyp.com/storage v0.2.16
 )
