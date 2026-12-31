@@ -3,12 +3,12 @@ module webtyp.com/changelog/tests
 go 1.26.8
 
 require (
-	webtyp.com/changelog v0.2.89
-	webtyp.com/ddl v0.0.71
-	webtyp.com/model v0.3.0
-	webtyp.com/orm v0.13.3
+	webtyp.com/changelog v0.2.90
+	webtyp.com/ddl v0.0.72
+	webtyp.com/model v0.3.3
+	webtyp.com/orm v0.13.4
 	webtyp.com/sqlite v0.3.52
-	webtyp.com/storage v0.3.1
+	webtyp.com/storage v0.3.2
 )
 
 require (
@@ -22,24 +22,24 @@ require (
 	modernc.org/mathutil v1.7.1 // indirect
 	modernc.org/memory v1.11.0 // indirect
 	modernc.org/sqlite v1.54.0 // indirect
-	webtyp.com/calendar v0.1.1 // indirect
-	webtyp.com/context v0.0.25 // indirect
-	webtyp.com/crud v0.1.5 // indirect
-	webtyp.com/definitioncheck v0.0.22 // indirect
-	webtyp.com/escape v0.1.0 // indirect
-	webtyp.com/events v0.1.25 // indirect
+	webtyp.com/calendar v0.1.2 // indirect
+	webtyp.com/context v0.0.26 // indirect
+	webtyp.com/crud v0.1.6 // indirect
+	webtyp.com/definitioncheck v0.0.23 // indirect
+	webtyp.com/escape v0.1.3 // indirect
+	webtyp.com/events v0.1.26 // indirect
 	webtyp.com/files v0.0.4 // indirect
-	webtyp.com/filetype v0.1.5 // indirect
+	webtyp.com/filetype v0.1.6 // indirect
 	webtyp.com/fmt v1.0.6 // indirect
-	webtyp.com/js v0.1.15 // indirect
+	webtyp.com/js v0.1.16 // indirect
 	webtyp.com/json v0.5.40 // indirect
-	webtyp.com/lang v0.1.31 // indirect
-	webtyp.com/msgtype v0.1.2 // indirect
-	webtyp.com/router v0.5.34 // indirect
-	webtyp.com/securityevent v0.0.18 // indirect
+	webtyp.com/lang v0.1.32 // indirect
+	webtyp.com/msgtype v0.1.3 // indirect
+	webtyp.com/router v0.5.35 // indirect
+	webtyp.com/securityevent v0.0.19 // indirect
 	webtyp.com/sqlt v0.0.32 // indirect
-	webtyp.com/time v0.7.2 // indirect
-	webtyp.com/unixid v0.3.11 // indirect
+	webtyp.com/time v0.7.3 // indirect
+	webtyp.com/unixid v0.3.12 // indirect
 )
 
 replace webtyp.com/changelog => ..
